@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GreenCart | Modern Online Store</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#f6faf7;color:#173326;line-height:1.55}a{color:#08683b}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 4%;background:#0b5d36;position:sticky;top:0;z-index:5}header a{color:#fff;text-decoration:none}.logo{font-size:1.5rem;font-weight:800}nav{display:flex;flex-wrap:wrap;gap:4px}header nav a{padding:6px 10px;border-radius:6px}header nav a:hover,header .on{background:#ffffff30}
+.wrap{max-width:1150px;margin:auto;padding:20px}.hero{background:#dff1e5;padding:40px 24px;border-radius:18px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;width:100%}.card,.panel,.stats div{background:#fff;border:1px solid #d3e6da;border-radius:12px;padding:16px}.card{position:relative;transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0b5d3626}img{max-width:100%;border-radius:8px}em{position:absolute;top:24px;left:24px;background:#0b5d36;color:#fff;padding:2px 8px;border-radius:6px;font-style:normal}.star{color:#a86f00}s{color:#777}
+.btn,button{display:inline-block;background:#0b7a45;color:#fff;border:2px solid #0b7a45;border-radius:7px;padding:8px 14px;font:inherit;text-decoration:none;cursor:pointer;transition:.2s}.btn:hover,button:hover{background:#08522f}.alt{background:#fff;color:#08522f}.alt:hover{color:#fff}button:disabled{background:#999;border-color:#999;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{padding:2px 9px;border-radius:20px;background:#d8f0df;font-size:.85rem;white-space:nowrap}.warn{background:#fff0c2}.bad{background:#fbdada}
+.search{display:flex;gap:8px;margin:14px 0}input,select,textarea{width:100%;padding:10px;border:1px solid #a9c9b5;border-radius:7px;font:inherit}input[type=radio],input[type=checkbox]{width:auto}.panel{max-width:600px;margin:16px 0}.wide{max-width:none}.panel label{display:block;margin-bottom:12px}
+.filter{display:flex;flex-wrap:wrap;gap:6px}.filter>input{position:absolute;opacity:0}.filter>label{padding:6px 14px;border:2px solid #0b7a45;border-radius:20px;cursor:pointer}.filter>input:checked+label{background:#0b7a45;color:#fff}.filter>input:focus-visible+label{outline:3px solid #e0a100}
+.dash{display:grid;grid-template-columns:220px minmax(0,1fr)}aside{background:#e4f3e9;padding:18px;min-height:80vh}aside a{display:block;padding:9px;border-radius:7px;text-decoration:none}aside a:hover,aside .on{background:#fff}.dash>section{padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stats b{display:block;font-size:1.6rem}
+.bars{display:flex;align-items:flex-end;gap:12px;height:220px;margin:30px 0 45px}.bars div{flex:1;background:#2e9e65;position:relative;border-radius:6px 6px 0 0;text-align:center}.bars b{position:relative;top:-24px}.bars span{position:absolute;bottom:-26px;left:0;right:0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px;border-bottom:1px solid #d3e6da;text-align:left}th{background:#dff1e5}tr:hover td{background:#f0f8f2}.thumb{width:60px}.del{cursor:pointer;color:#a32020}tr:has(.del input:checked){display:none}
+.detail{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.detail:target{display:grid}.details:not(:has(:target)) .detail:first-child{display:grid}.big{font-size:1.5rem;font-weight:700}.sent{display:none}.sent:target{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow b,.tree b,.stack b{border:2px solid #0b7a45;background:#e4f3e9;border-radius:8px;padding:6px 14px}.flow span{padding:6px 14px;border:2px dashed #999}.flow i{font-style:normal}.stack{display:grid;text-align:center;gap:3px}.tree{text-align:center}.tree div{display:flex;gap:50px;margin-top:28px;position:relative}.tree div:before{content:"╱　　╲";position:absolute;top:-30px;left:0;right:0}.toc a{background:#dff1e5;padding:4px 10px;border-radius:6px}section[id],h2[id]{scroll-margin-top:130px}
+footer{text-align:center;padding:24px;background:#0b5d36;color:#fff;margin-top:30px}
+@media(max-width:750px){header{position:static}.dash{display:block}aside{min-height:0;display:flex;flex-wrap:wrap;gap:6px}aside h3{width:100%;margin:0}}.page{display:none}.page:target,.page:has(:target),main:not(:has(:target)) #pg-index{display:block}@media(max-width:750px){header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap}}</style>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--ink:#182538;--muted:#64748b;--line:#e2e8f0;--paper:#f5f7fb;--accent:#f59e0b}
+body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+a{color:var(--blue)}
+header{background:var(--navy);box-shadow:0 4px 18px #14243a20;padding:14px 4%}
+.logo{letter-spacing:-.5px}
+header nav a{font-size:.94rem;font-weight:600}
+header nav a:hover,header .on{background:#ffffff20}
+.wrap{max-width:1200px;padding:26px 22px}
+.hero{background:linear-gradient(120deg,#e8efff,#f8fafc 70%);border:1px solid #dbe5f5;color:#172b4d;padding:48px 32px;border-radius:20px}
+.hero p{font-size:1.25rem;font-weight:600}
+.grid{gap:20px}
+.card,.panel,.stats div{border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #14243a0a}
+.card{overflow:hidden;padding:14px}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #14243a18}
+img{width:100%;height:180px;object-fit:cover;border-radius:11px;background:#eef2f7}
+em{top:22px;left:22px;background:var(--blue);font-weight:700}
+.btn,button{background:var(--blue);border:2px solid var(--blue);border-radius:9px;font-weight:650;padding:9px 15px}
+.btn:hover,button:hover{background:#1d4ed8;border-color:#1d4ed8}
+.alt{background:#fff;color:var(--navy);border-color:#cbd5e1}
+.alt:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.tag{background:#eaf0ff;color:#244a91;font-weight:600}
+.warn{background:#fff4d6;color:#875900}
+.bad{background:#fee2e2;color:#991b1b}
+.panel{padding:20px}
+input,select,textarea{border:1px solid #cbd5e1;border-radius:9px;background:#fff}
+.filter>label{border-color:#cbd5e1;color:#334155}
+.filter>input:checked+label{background:var(--navy);border-color:var(--navy)}
+aside{background:#edf2fa}
+aside a:hover,aside .on{background:#fff;color:var(--blue)}
+th{background:#edf2fa}
+th,td{border-bottom:1px solid var(--line)}
+tr:hover td{background:#f8faff}
+.flow b,.tree b,.stack b{border-color:#8aa7d9;background:#edf2fa}
+footer{background:var(--navy);margin-top:36px}
+@media(max-width:750px){.hero{padding:30px 20px}.wrap{padding:18px 14px}}
+</style>
+
+<style>
+/* DSA learning page: professional navy, white and slate styling */
+.dsa-wrap{max-width:1240px}.dsa-heading{margin:8px 0 24px}.dsa-heading h1{font-size:clamp(2rem,4vw,2.65rem);color:#172b4d;margin:0 0 8px}.dsa-heading p{color:#58677d}.dsa-kicker{font-size:.75rem;font-weight:800;letter-spacing:2px;color:#536b91!important;margin-bottom:8px}.dsa-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.dsa-chip{display:inline-block;padding:9px 13px;border-radius:8px;background:#e9eef6;color:#243b60;border:1px solid #d5deeb;text-decoration:none;font-weight:600;transition:.18s}.dsa-chip:hover,.dsa-chip:focus{background:#172b4d;color:#fff;border-color:#172b4d}.dsa-content{display:grid;gap:18px}.dsa-topic{scroll-margin-top:18px;background:#fff;border:1px solid #d9e0ea;border-radius:15px;padding:22px 24px;box-shadow:0 5px 18px #172b4d0a}.dsa-topic h2{color:#172b4d;margin:0 0 18px;font-size:1.45rem}.dsa-topic p{margin:12px 0;color:#34445c}.dsa-topic strong{color:#172b4d}.dsa-visual{display:inline-block;white-space:normal;min-width:120px;margin:8px 0 6px;padding:12px 18px;border:2px solid #29466f;border-radius:10px;background:#f0f4fa;color:#172b4d;font-weight:750;line-height:1.8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.dsa-top{display:block;width:max-content;margin-top:12px;color:#29466f;font-size:.9rem;font-weight:650;text-decoration:none}.dsa-top:hover{text-decoration:underline}@media(max-width:650px){.dsa-topic{padding:18px}.dsa-chip{font-size:.9rem;padding:8px 10px}}
+</style>
+<style>
+/* Functional shopping cart styling */
+.cart-wrap{max-width:1180px}.cart-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:24px 0}.cart-kicker{font-size:.76rem;letter-spacing:2px;font-weight:800;color:#536783;margin:0}.cart-heading h1{margin:5px 0;color:#172b4d}.cart-heading p:last-child{color:#64748b}.cart-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:22px;align-items:start}.cart-items,.cart-summary,.cart-empty{background:#fff;border:1px solid #dce2eb;border-radius:16px;padding:22px;box-shadow:0 8px 24px #172b4d0a}.cart-item{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-bottom:1px solid #e8ecf2;align-items:center}.cart-item:first-child{padding-top:0}.cart-item:last-child{border-bottom:0;padding-bottom:0}.cart-item img{width:112px;height:100px;object-fit:cover;border-radius:10px;background:#f1f4f8}.cart-item h3{margin:0 0 5px;color:#172b4d}.cart-item .muted{margin:0;color:#64748b;font-size:.92rem}.cart-item-price{font-weight:800;color:#172b4d;white-space:nowrap}.qty-control{display:inline-flex;align-items:center;gap:12px;border:1px solid #d7deea;border-radius:9px;padding:5px 8px;margin-top:12px}.qty-control button{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:#edf2f8;color:#172b4d;font-weight:800}.qty-control span{min-width:18px;text-align:center;font-weight:700}.remove-item{display:block;background:none;border:0;color:#b42318;padding:8px 0 0;font-size:.88rem;cursor:pointer}.cart-summary h2{margin-top:0;color:#172b4d}.summary-line{display:flex;justify-content:space-between;gap:12px;margin:14px 0;color:#475569}.summary-total{border-top:1px solid #e2e8f0;padding-top:16px;margin-top:18px;font-size:1.12rem;font-weight:800;color:#172b4d}.checkout-btn{width:100%;margin-top:14px;background:#172b4d;border-color:#172b4d;padding:12px}.checkout-btn:hover{background:#29466f}.clear-cart{background:none;border:0;color:#64748b;text-decoration:underline;cursor:pointer;padding:8px 0}.cart-empty{text-align:center;padding:54px 24px}.cart-empty .empty-icon{font-size:3rem}.cart-empty h2{color:#172b4d}.cart-note{font-size:.82rem;color:#64748b;line-height:1.5;margin-top:14px}.added-toast{position:fixed;right:22px;bottom:22px;background:#172b4d;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 28px #0003;z-index:30;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}.added-toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:760px){.cart-heading{align-items:flex-start;flex-direction:column}.cart-layout{grid-template-columns:1fr}.cart-item{grid-template-columns:78px minmax(0,1fr);gap:12px}.cart-item img{width:78px;height:82px}.cart-item-price{grid-column:2}.cart-items,.cart-summary{padding:16px}}
+</style>
+<style>
+/* Advanced product detail experience */
+.product-modal{position:fixed;inset:0;z-index:1000;background:rgba(10,20,35,.72);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(5px)}
+.product-modal.open{display:flex}.product-dialog{width:min(960px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 28px 90px #0005;position:relative}
+.product-close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:2;border:0!important;border-radius:50%!important;width:42px;height:42px;padding:0!important;background:#edf2f8!important;color:#172b4d!important;font-size:1.5rem}
+.product-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding:28px}
+.product-detail-image{width:100%;height:390px;object-fit:cover;background:#f1f5f9;border-radius:16px}
+.product-detail-info h2{font-size:2rem;line-height:1.2;color:#172b4d;margin:8px 0}
+.product-detail-price{font-size:1.65rem;font-weight:850;color:#172b4d}.product-detail-old{color:#8490a1;text-decoration:line-through;margin-left:8px;font-size:1rem}
+.product-detail-description{color:#526176}.detail-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.detail-pill{padding:6px 10px;background:#edf2fa;color:#29466f;border-radius:30px;font-size:.86rem;font-weight:700}
+.detail-section{border-top:1px solid #e7ebf1;padding-top:14px;margin-top:16px}.detail-section h3{color:#172b4d;margin:0 0 10px;font-size:1.05rem}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.spec-item{background:#f6f8fb;border:1px solid #e7ebf1;border-radius:10px;padding:10px}.spec-item small{display:block;color:#718096;font-size:.76rem}.spec-item strong{color:#24364e;font-size:.91rem}
+.detail-features{padding-left:20px;color:#475569;margin:8px 0}.detail-features li{margin:6px 0}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.detail-actions button{flex:1;min-width:150px}
+@media(max-width:700px){.product-modal{padding:8px}.product-detail-grid{grid-template-columns:1fr;padding:18px;gap:16px}.product-detail-image{height:250px}.product-detail-info h2{font-size:1.55rem}.spec-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head><body><header><a class=logo href="#pg-index">GreenCart</a><nav><a href="#pg-index">Home</a><a href="#pg-products">Products</a><a href="#pg-categories">Categories</a><a href="#pg-cart">Cart (3)</a><a href="#pg-data-structures">DSA</a><a href="#pg-about">About</a><a href="#pg-contact">Contact</a><a href="#pg-login">Login</a><a href="#pg-register">Register</a></nav></header><main><div class=page id="pg-index"><div class=wrap><h1>Shop smarter, sell easier</h1><div class=hero><p>Mobiles, laptops, fashion and more, priced in rupees.</p><form class=search action="#pg-products"><input type=search name=q list=names placeholder="Search products" required><datalist id=names><option value="Samsung Galaxy A55"><option value="Redmi Note 13"><option value="HP Pavilion 15"><option value="Lenovo IdeaPad 3"><option value="43-inch Smart TV"><option value="Bluetooth Speaker"><option value="Men's Kurta"><option value="Women's Lawn Suit"><option value="Vitamin C Serum"><option value="Matte Lipstick Set"><option value="Smart Watch"><option value="Leather Backpack"></datalist><button>Search</button></form><a class=btn href="#pg-products">Browse all products</a></div><h2>Featured products</h2><div class=grid><article class="card m"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Samsung Galaxy A55"><em>-8%</em><h3>Samsung Galaxy A55</h3><p><strong>Rs 109,999</strong> <s>Rs 119,560</s></p><p class=star>★★★★☆ 4.5</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p0">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card l"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="HP Pavilion 15"><em>-7%</em><h3>HP Pavilion 15</h3><p><strong>Rs 184,999</strong> <s>Rs 198,920</s></p><p class=star>★★★★☆ 4.4</p><span class="tag warn">Low stock</span><div class=row><a class="btn alt" href="#p2">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card f"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Women's Lawn Suit"><em>-30%</em><h3>Women's Lawn Suit</h3><p><strong>Rs 5,999</strong> <s>Rs 8,570</s></p><p class=star>★★★★★ 4.7</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p7">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card a"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Smart Watch"><em>-22%</em><h3>Smart Watch</h3><p><strong>Rs 8,999</strong> <s>Rs 11,540</s></p><p class=star>★★★★☆ 4.1</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p10">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article></div></div></div><div class=page id="pg-products"><div class=wrap><h1>All products</h1><form class=search action="#pg-products"><input type=search name=q list=names placeholder="Search products" required><datalist id=names><option value="Samsung Galaxy A55"><option value="Redmi Note 13"><option value="HP Pavilion 15"><option value="Lenovo IdeaPad 3"><option value="43-inch Smart TV"><option value="Bluetooth Speaker"><option value="Men's Kurta"><option value="Women's Lawn Suit"><option value="Vitamin C Serum"><option value="Matte Lipstick Set"><option value="Smart Watch"><option value="Leather Backpack"></datalist><button>Search</button></form><p>Static demo: pick a category to filter. The search box shows suggestions.</p><div class=filter><input type=radio name=c id=all checked><label for=all>All</label><input type=radio name=c id=fm><label for=fm>Mobiles</label><input type=radio name=c id=fl><label for=fl>Laptops</label><input type=radio name=c id=fe><label for=fe>Electronics</label><input type=radio name=c id=ff><label for=ff>Fashion</label><input type=radio name=c id=fb><label for=fb>Beauty</label><input type=radio name=c id=fa><label for=fa>Accessories</label><div class=grid><article class="card m"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Samsung Galaxy A55"><em>-8%</em><h3>Samsung Galaxy A55</h3><p><strong>Rs 109,999</strong> <s>Rs 119,560</s></p><p class=star>★★★★☆ 4.5</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p0">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card m"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Redmi Note 13"><em>-10%</em><h3>Redmi Note 13</h3><p><strong>Rs 54,999</strong> <s>Rs 61,110</s></p><p class=star>★★★★☆ 4.3</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p1">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card l"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="HP Pavilion 15"><em>-7%</em><h3>HP Pavilion 15</h3><p><strong>Rs 184,999</strong> <s>Rs 198,920</s></p><p class=star>★★★★☆ 4.4</p><span class="tag warn">Low stock</span><div class=row><a class="btn alt" href="#p2">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card l"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Lenovo IdeaPad 3"><em>-12%</em><h3>Lenovo IdeaPad 3</h3><p><strong>Rs 129,999</strong> <s>Rs 147,730</s></p><p class=star>★★★★☆ 4.2</p><span class="tag warn">Low stock</span><div class=row><a class="btn alt" href="#p3">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card e"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85" alt="43-inch Smart TV"><em>-15%</em><h3>43-inch Smart TV</h3><p><strong>Rs 72,999</strong> <s>Rs 85,880</s></p><p class=star>★★★★☆ 4.1</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p4">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card e"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85" alt="Bluetooth Speaker"><em>-20%</em><h3>Bluetooth Speaker</h3><p><strong>Rs 6,499</strong> <s>Rs 8,120</s></p><p class=star>★★★★☆ 4.0</p><span class="tag bad">Out of stock</span><div class=row><a class="btn alt" href="#p5">View Details</a><button disabled>Sold out</button></div></article><article class="card f"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Men's Kurta"><em>-25%</em><h3>Men's Kurta</h3><p><strong>Rs 3,499</strong> <s>Rs 4,670</s></p><p class=star>★★★★★ 4.6</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p6">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card f"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Women's Lawn Suit"><em>-30%</em><h3>Women's Lawn Suit</h3><p><strong>Rs 5,999</strong> <s>Rs 8,570</s></p><p class=star>★★★★★ 4.7</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p7">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card b"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85" alt="Vitamin C Serum"><em>-10%</em><h3>Vitamin C Serum</h3><p><strong>Rs 1,899</strong> <s>Rs 2,110</s></p><p class=star>★★★★☆ 4.3</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p8">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card b"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85" alt="Matte Lipstick Set"><em>-18%</em><h3>Matte Lipstick Set</h3><p><strong>Rs 2,499</strong> <s>Rs 3,050</s></p><p class=star>★★★★☆ 4.2</p><span class="tag warn">Low stock</span><div class=row><a class="btn alt" href="#p9">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card a"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Smart Watch"><em>-22%</em><h3>Smart Watch</h3><p><strong>Rs 8,999</strong> <s>Rs 11,540</s></p><p class=star>★★★★☆ 4.1</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p10">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card a"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85" alt="Leather Backpack"><em>-15%</em><h3>Leather Backpack</h3><p><strong>Rs 4,799</strong> <s>Rs 5,650</s></p><p class=star>★★★★☆ 4.5</p><span class="tag bad">Out of stock</span><div class=row><a class="btn alt" href="#p11">View Details</a><button disabled>Sold out</button></div></article></div></div></div></div><div class=page id="pg-categories"><div class=wrap><h1>Product categories</h1><h2 id="m">Mobiles</h2><div class=grid><article class="card m"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Samsung Galaxy A55"><em>-8%</em><h3>Samsung Galaxy A55</h3><p><strong>Rs 109,999</strong> <s>Rs 119,560</s></p><p class=star>★★★★☆ 4.5</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p0">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card m"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Redmi Note 13"><em>-10%</em><h3>Redmi Note 13</h3><p><strong>Rs 54,999</strong> <s>Rs 61,110</s></p><p class=star>★★★★☆ 4.3</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p1">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article></div><h2 id="l">Laptops</h2><div class=grid><article class="card l"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="HP Pavilion 15"><em>-7%</em><h3>HP Pavilion 15</h3><p><strong>Rs 184,999</strong> <s>Rs 198,920</s></p><p class=star>★★★★☆ 4.4</p><span class="tag warn">Low stock</span><div class=row><a class="btn alt" href="#p2">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article><article class="card l"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Lenovo IdeaPad 3"><em>-12%</em><h3>Lenovo IdeaPad 3</h3><p><strong>Rs 129,999</strong> <s>Rs 147,730</s></p><p class=star>★★★★☆ 4.2</p><span class="tag warn">Low stock</span><div class=row><a class="btn alt" href="#p3">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article></div><h2 id="e">Electronics</h2><div class=grid><article class="card e"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85" alt="43-inch Smart TV"><em>-15%</em><h3>43-inch Smart TV</h3><p><strong>Rs 72,999</strong> <s>Rs 85,880</s></p><p class=star>★★★★☆ 4.1</p><span class="tag ">In stock</span><div class=row><a class="btn alt" href="#p4">View Details</a><a class=btn href="#pg-cart">Add to Cart</a></div></article>
+</div></div></div>
+<div class="page" id="pg-login"><div class="wrap"><section class="panel wide auth-panel"><p class="eyebrow">WELCOME BACK</p><h1>Sign in to GreenCart</h1><p>Access your account and continue shopping.</p><form id="loginForm"><label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" required></label><label>Password<input id="loginPassword" type="password" placeholder="Enter your password" required minlength="6"></label><button type="submit">Login</button></form><p id="loginMessage" class="auth-message" aria-live="polite"></p><p>New to GreenCart? <a href="#pg-register">Create an account</a></p></section></div></div>
+<div class="page" id="pg-register"><div class="wrap"><section class="panel wide auth-panel"><p class="eyebrow">JOIN GREENCART</p><h1>Create your account</h1><p>Register to enjoy a smoother shopping experience.</p><form id="registerForm"><label>Full name<input id="registerName" type="text" placeholder="Your full name" required minlength="2"></label><label>Email address<input id="registerEmail" type="email" placeholder="you@example.com" required></label><label>Password<input id="registerPassword" type="password" placeholder="At least 6 characters" required minlength="6"></label><label>Confirm password<input id="confirmPassword" type="password" placeholder="Re-enter your password" required minlength="6"></label><button type="submit">Create account</button></form><p id="registerMessage" class="auth-message" aria-live="polite"></p><p>Already registered? <a href="#pg-login">Login</a></p></section></div></div>
+
+<div class="page" id="pg-data-structures"><div class="wrap dsa-wrap"><div class="dsa-heading"><p class="dsa-kicker">LEARN • VISUALIZE • PRACTICE</p><h1>Data Structures presentation</h1><p>Explore each topic with a simple definition, working, example, application and time complexity.</p></div><nav class="dsa-nav" aria-label="DSA topics"><a class="dsa-chip" href="#dsa-linked">Linked List</a><a class="dsa-chip" href="#dsa-doubly">Doubly Linked List</a><a class="dsa-chip" href="#dsa-circular">Circular Linked List</a><a class="dsa-chip" href="#dsa-hash">Hash Table</a><a class="dsa-chip" href="#dsa-stack">Stack</a><a class="dsa-chip" href="#dsa-queue">Queue</a><a class="dsa-chip" href="#dsa-priority">Priority Queue</a><a class="dsa-chip" href="#dsa-bst">BST</a><a class="dsa-chip" href="#dsa-avl">AVL Tree</a><a class="dsa-chip" href="#dsa-graph">Graph</a><a class="dsa-chip" href="#dsa-linear">Linear Search</a><a class="dsa-chip" href="#dsa-binary">Binary Search</a><a class="dsa-chip" href="#dsa-bubble">Bubble Sort</a><a class="dsa-chip" href="#dsa-selection">Selection Sort</a><a class="dsa-chip" href="#dsa-quick">Quick Sort</a><a class="dsa-chip" href="#dsa-merge">Merge Sort</a></nav><div class="dsa-content"><article class="dsa-topic" id="dsa-linked"><h2>Linked List</h2><p><strong>Definition:</strong> Nodes connected by pointers.</p><p><strong>Working:</strong> Each node stores data and the address of the next node; traversal starts at the head.</p><p><strong>Example:</strong> Insert 5 at the head of 10, 20.</p><p><strong>Application:</strong> Product lists and playlists.</p><p><strong>Complexity:</strong> Search O(n); insert at head O(1).</p><div class="dsa-visual" aria-label="Linked List illustration">10 → 20 → 30 → NULL</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-doubly"><h2>Doubly Linked List</h2><p><strong>Definition:</strong> A list in which each node has links to both the next and previous nodes.</p><p><strong>Working:</strong> Move forward using next and backward using previous.</p><p><strong>Example:</strong> Delete node 20 by reconnecting 10 and 30.</p><p><strong>Application:</strong> Browser history and undo/redo.</p><p><strong>Complexity:</strong> Search O(n); insert/delete at a known node O(1).</p><div class="dsa-visual" aria-label="Doubly Linked List illustration">NULL ⇄ 10 ⇄ 20 ⇄ 30 ⇄ NULL</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-circular"><h2>Circular Linked List</h2><p><strong>Definition:</strong> A linked list in which the last node points back to the first node.</p><p><strong>Working:</strong> Traversal continues from the tail to the head instead of ending at NULL.</p><p><strong>Example:</strong> After 30, traversal returns to 10.</p><p><strong>Application:</strong> Round-robin scheduling.</p><p><strong>Complexity:</strong> Search O(n); insert at head O(1) with tail pointer.</p><div class="dsa-visual" aria-label="Circular Linked List illustration">10 → 20 → 30 ↻</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-hash"><h2>Hash Table</h2><p><strong>Definition:</strong> A structure that stores key-value pairs using a hash function.</p><p><strong>Working:</strong> The hash function maps a key to an array index; collisions need handling.</p><p><strong>Example:</strong> Store roll number 25 at hash(25).</p><p><strong>Application:</strong> Dictionaries, caches and fast lookups.</p><p><strong>Complexity:</strong> Average search/insert O(1); worst O(n).</p><div class="dsa-visual" aria-label="Hash Table illustration">key → hash() → index</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-stack"><h2>Stack</h2><p><strong>Definition:</strong> A linear data structure that follows Last In, First Out (LIFO).</p><p><strong>Working:</strong> Push adds to the top; pop removes the top item.</p><p><strong>Example:</strong> Push 10, then 20; pop returns 20.</p><p><strong>Application:</strong> Undo actions and function calls.</p><p><strong>Complexity:</strong> Push/pop O(1); search O(n).</p><div class="dsa-visual" aria-label="Stack illustration">TOP → 30 | 20 | 10</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-queue"><h2>Queue</h2><p><strong>Definition:</strong> A linear data structure that follows First In, First Out (FIFO).</p><p><strong>Working:</strong> Enqueue adds at the rear; dequeue removes from the front.</p><p><strong>Example:</strong> Enqueue 10, 20; dequeue returns 10.</p><p><strong>Application:</strong> Printer queues and customer service lines.</p><p><strong>Complexity:</strong> Enqueue/dequeue O(1) with a linked or circular queue.</p><div class="dsa-visual" aria-label="Queue illustration">FRONT → 10 → 20 → 30 ← REAR</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-priority"><h2>Priority Queue</h2><p><strong>Definition:</strong> A queue where each item is served according to its priority.</p><p><strong>Working:</strong> The highest-priority item is removed before lower-priority items.</p><p><strong>Example:</strong> Emergency case with higher priority is served first.</p><p><strong>Application:</strong> Hospital triage and CPU scheduling.</p><p><strong>Complexity:</strong> Peek O(1); insert/remove O(log n) with a heap.</p><div class="dsa-visual" aria-label="Priority Queue illustration">High: A → Medium: B → Low: C</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-bst"><h2>BST</h2><p><strong>Definition:</strong> A Binary Search Tree stores smaller values left and larger values right.</p><p><strong>Working:</strong> Compare each value and move left or right until the target is found.</p><p><strong>Example:</strong> Insert 20, 10, 30; 10 becomes left child of 20.</p><p><strong>Application:</strong> Searching and maintaining sorted data.</p><p><strong>Complexity:</strong> Average search/insert O(log n); worst O(n).</p><div class="dsa-visual" aria-label="BST illustration">   20
+  /  \
+ 10   30</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-avl"><h2>AVL Tree</h2><p><strong>Definition:</strong> A self-balancing Binary Search Tree.</p><p><strong>Working:</strong> After insertion or deletion, rotations keep the balance factor between -1 and +1.</p><p><strong>Example:</strong> A left-left imbalance is fixed with a right rotation.</p><p><strong>Application:</strong> Databases and lookup-heavy applications.</p><p><strong>Complexity:</strong> Search/insert/delete O(log n).</p><div class="dsa-visual" aria-label="AVL Tree illustration">Balanced tree: 20 with children 10 and 30</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-graph"><h2>Graph</h2><p><strong>Definition:</strong> A graph contains vertices (nodes) connected by edges.</p><p><strong>Working:</strong> Represent connections with an adjacency list or adjacency matrix.</p><p><strong>Example:</strong> A, B and C are cities; roads are edges.</p><p><strong>Application:</strong> Maps, social networks and computer networks.</p><p><strong>Complexity:</strong> BFS/DFS O(V + E) with adjacency lists.</p><div class="dsa-visual" aria-label="Graph illustration">A — B
+|   /
+C</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-linear"><h2>Linear Search</h2><p><strong>Definition:</strong> A search method that checks elements one by one.</p><p><strong>Working:</strong> Start at the first element and stop when the target is found or the list ends.</p><p><strong>Example:</strong> Find 30 in [10, 20, 30, 40].</p><p><strong>Application:</strong> Small or unsorted lists.</p><p><strong>Complexity:</strong> Best O(1); worst O(n).</p><div class="dsa-visual" aria-label="Linear Search illustration">10 → 20 → [30] → 40</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-binary"><h2>Binary Search</h2><p><strong>Definition:</strong> A search method for sorted data that repeatedly halves the search range.</p><p><strong>Working:</strong> Check the middle value; continue in the left or right half.</p><p><strong>Example:</strong> Find 30 in [10, 20, 30, 40, 50].</p><p><strong>Application:</strong> Fast lookup in sorted arrays.</p><p><strong>Complexity:</strong> O(log n); data must be sorted.</p><div class="dsa-visual" aria-label="Binary Search illustration">10  20  [30]  40  50</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-bubble"><h2>Bubble Sort</h2><p><strong>Definition:</strong> A sorting algorithm that swaps adjacent elements when they are in the wrong order.</p><p><strong>Working:</strong> Compare neighbours repeatedly; the largest unsorted value moves to the end.</p><p><strong>Example:</strong> [5, 2, 4] → [2, 4, 5].</p><p><strong>Application:</strong> Learning sorting and small datasets.</p><p><strong>Complexity:</strong> Average/worst O(n²); best O(n) if optimized.</p><div class="dsa-visual" aria-label="Bubble Sort illustration">5 ↔ 2 → 2, 5; then 4 → 2, 4, 5</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-selection"><h2>Selection Sort</h2><p><strong>Definition:</strong> A sorting algorithm that repeatedly selects the smallest remaining element.</p><p><strong>Working:</strong> Find the minimum in the unsorted part and swap it into the next position.</p><p><strong>Example:</strong> [4, 2, 3] → [2, 4, 3] → [2, 3, 4].</p><p><strong>Application:</strong> Small arrays and teaching sorting.</p><p><strong>Complexity:</strong> O(n²) comparisons.</p><div class="dsa-visual" aria-label="Selection Sort illustration">[4, 2, 3] → [2] [4, 3] → [2, 3, 4]</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-quick"><h2>Quick Sort</h2><p><strong>Definition:</strong> A divide-and-conquer sorting algorithm that partitions around a pivot.</p><p><strong>Working:</strong> Place smaller values before the pivot and larger values after it; sort each side.</p><p><strong>Example:</strong> [4, 2, 5, 1], pivot 4 → [2, 1] 4 [5].</p><p><strong>Application:</strong> Fast general-purpose in-memory sorting.</p><p><strong>Complexity:</strong> Average O(n log n); worst O(n²).</p><div class="dsa-visual" aria-label="Quick Sort illustration">[2, 1] | 4 | [5]</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article><article class="dsa-topic" id="dsa-merge"><h2>Merge Sort</h2><p><strong>Definition:</strong> A divide-and-conquer algorithm that splits a list and merges sorted halves.</p><p><strong>Working:</strong> Divide until single elements remain, then merge in sorted order.</p><p><strong>Example:</strong> [4, 2, 3, 1] → [2, 4] + [1, 3] → [1, 2, 3, 4].</p><p><strong>Application:</strong> Large datasets and linked-list sorting.</p><p><strong>Complexity:</strong> O(n log n) time; O(n) extra space.</p><div class="dsa-visual" aria-label="Merge Sort illustration">[4, 2] + [3, 1] → [1, 2, 3, 4]</div><a class="dsa-top" href="#pg-data-structures">Back to topics ↑</a></article></div></div></div>
+<div class="page" id="pg-contact"><div class="wrap"><h1>Contact GreenCart</h1><p>Have a question about an order or product? Send us a message.</p><section class="panel wide"><form id="contactForm"><label>Your name<input id="contactName" type="text" placeholder="Enter your name" required minlength="2"></label><label>Email address<input id="contactEmail" type="email" placeholder="you@example.com" required></label><label>Subject<input id="contactSubject" type="text" placeholder="How can we help?" required></label><label>Message<textarea id="contactText" rows="5" placeholder="Write your message..." required minlength="10"></textarea></label><button type="submit">Send message</button></form><p id="contactMessage" aria-live="polite"></p></section><p><strong>Note:</strong> This demo displays a confirmation in your browser; it does not send an email to a live support team.</p></div></div>
+<div class="page" id="pg-about"><div class="wrap"><h1>About GreenCart</h1><div class="hero"><h2>Shop smarter, sell easier.</h2><p>GreenCart is a demonstration online store concept featuring electronics, fashion, beauty and everyday accessories. Browse products, view sample prices and try the demo account experience.</p></div><p>Our goal is to make browsing simple with clear product categories and an easy-to-use layout.</p><a class="btn" href="#pg-products">Browse products</a></div></div>
+<div class="page" id="pg-cart"><div class="wrap cart-wrap"><div class="cart-heading"><div><p class="cart-kicker">YOUR SHOPPING BAG</p><h1>Your shopping cart</h1><p>Review your items, update quantities, or continue shopping.</p></div><a class="btn alt" href="#pg-products">← Continue shopping</a></div><div id="cartContent" aria-live="polite"></div></div></div>
+</main><footer>© 2026 GreenCart · Shop smarter, sell easier</footer>
+<style>
+.auth-panel{max-width:520px;margin:48px auto;padding:30px;border:1px solid #d9dee8;border-radius:16px;background:#fff;box-shadow:0 14px 40px #15223812;color:#172033}.auth-panel h1{margin:4px 0 8px;color:#172033}.auth-panel .eyebrow{letter-spacing:2px;font-size:.75rem;font-weight:700;color:#52627a}.auth-panel label{display:block;margin:16px 0;font-weight:600}.auth-panel input{margin-top:6px;border:1px solid #cbd3df;border-radius:8px;padding:12px}.auth-panel button{background:#172b4d;border-color:#172b4d;padding:11px 20px}.auth-panel button:hover{background:#29466f}.auth-panel a{color:#29466f;font-weight:600}.auth-message{min-height:24px;font-weight:600;color:#245b43}
+</style>
+<script>
+// Front-end demonstration only. Real customer authentication requires a secure backend.
+const USERS_KEY='greencart_demo_users';
+function getUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY)||'[]')}catch{return []}}
+document.getElementById('registerForm').addEventListener('submit',function(e){
+ e.preventDefault();const name=document.getElementById('registerName').value.trim();const email=document.getElementById('registerEmail').value.trim().toLowerCase();const password=document.getElementById('registerPassword').value;const confirm=document.getElementById('confirmPassword').value;const msg=document.getElementById('registerMessage');
+ if(password!==confirm){msg.textContent='Passwords do not match.';return;}
+ const users=getUsers();if(users.some(u=>u.email===email)){msg.textContent='This email is already registered. Please login.';return;}
+ users.push({name,email,password});localStorage.setItem(USERS_KEY,JSON.stringify(users));msg.textContent='Account created successfully! You can now login.';this.reset();
+});
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();const email=document.getElementById('loginEmail').value.trim().toLowerCase();const password=document.getElementById('loginPassword').value;const msg=document.getElementById('loginMessage');const user=getUsers().find(u=>u.email===email&&u.password===password);
+ if(!user){msg.textContent='Incorrect email or password. Register first if you do not have an account.';return;}
+ sessionStorage.setItem('greencart_demo_user',JSON.stringify({name:user.name,email:user.email}));msg.textContent='Welcome, '+user.name+'! Login successful.';
+});
+
+document.getElementById('contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('contactName').value.trim();
+ document.getElementById('contactMessage').textContent='Thank you, '+name+'. Your message has been recorded in this demo form.';
+ this.reset();
+});
+
+// GreenCart demo cart: persists in this browser using localStorage.
+const CART_KEY='greencart_shopping_cart_v1';
+function readCart(){try{const value=JSON.parse(localStorage.getItem(CART_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function saveCart(items){localStorage.setItem(CART_KEY,JSON.stringify(items));updateCartBadge();renderCart()}
+function money(value){return 'Rs '+Number(value||0).toLocaleString('en-PK')}
+function safeText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function cartCount(){return readCart().reduce((sum,item)=>sum+item.qty,0)}
+function updateCartBadge(){const link=[...document.querySelectorAll('header nav a')].find(a=>a.getAttribute('href')==='#pg-cart');if(link)link.textContent='Cart ('+cartCount()+')'}
+function addProductFromCard(card){
+ const name=card.querySelector('h3')?.textContent.trim();
+ const priceText=card.querySelector('strong')?.textContent||'';
+ const price=Number(priceText.replace(/[^0-9.]/g,''));
+ const image=card.querySelector('img')?.getAttribute('src')||'';
+ if(!name||!price){alert('Sorry, product details could not be read.');return;}
+ const items=readCart();const existing=items.find(item=>item.name===name);
+ if(existing)existing.qty+=1;else items.push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,price,image,qty:1});
+ saveCart(items);showAddedToast(name);
+}
+function showAddedToast(name){let toast=document.getElementById('addedToast');if(!toast){toast=document.createElement('div');toast.id='addedToast';toast.className='added-toast';toast.setAttribute('role','status');document.body.appendChild(toast)}toast.textContent=name+' added to your cart';toast.classList.add('show');clearTimeout(window.greencartToastTimer);window.greencartToastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
+function renderCart(){
+ const root=document.getElementById('cartContent');if(!root)return;const items=readCart();
+ if(!items.length){root.innerHTML='<section class="cart-empty"><div class="empty-icon">🛒</div><h2>Your cart is empty</h2><p>Looks like you have not added anything yet.</p><a class="btn" href="#pg-products">Explore products</a></section>';return;}
+ const count=cartCount(),subtotal=items.reduce((sum,item)=>sum+item.price*item.qty,0),shipping=0,total=subtotal+shipping;
+ const rows=items.map(item=>`<article class="cart-item"><img src="${safeText(item.image)}" alt="${safeText(item.name)}"><div><h3>${safeText(item.name)}</h3><p class="muted">${money(item.price)} each</p><div class="qty-control"><button type="button" data-cart-action="decrease" data-id="${safeText(item.id)}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-cart-action="increase" data-id="${safeText(item.id)}" aria-label="Increase quantity">+</button></div><button class="remove-item" type="button" data-cart-action="remove" data-id="${safeText(item.id)}">Remove</button></div><div class="cart-item-price">${money(item.price*item.qty)}</div></article>`).join('');
+ root.innerHTML=`<div class="cart-layout"><section class="cart-items"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px"><h2 style="margin:0">Cart items (${count})</h2><button class="clear-cart" type="button" data-cart-action="clear">Clear cart</button></div>${rows}</section><aside class="cart-summary"><h2>Order summary</h2><div class="summary-line"><span>Subtotal (${count} items)</span><strong>${money(subtotal)}</strong></div><div class="summary-line"><span>Shipping</span><strong>Free</strong></div><div class="summary-line summary-total"><span>Total</span><strong>${money(total)}</strong></div><button class="checkout-btn" type="button" id="checkoutDemo">Proceed to checkout</button><p class="cart-note">Demo checkout only. No payment will be taken and no order will be sent.</p></aside></div>`;
+}
+document.addEventListener('click',function(event){
+ const addLink=event.target.closest('a');
+ if(addLink&&addLink.textContent.trim().toLowerCase()==='add to cart'&&addLink.getAttribute('href')==='#pg-cart'){
+  event.preventDefault();const card=addLink.closest('article.card');if(card){addProductFromCard(card);location.hash='pg-cart';}return;
+ }
+ const action=event.target.closest('[data-cart-action]');if(action){const id=action.dataset.id;let items=readCart();if(action.dataset.cartAction==='clear'){items=[];}else if(action.dataset.cartAction==='remove'){items=items.filter(item=>item.id!==id);}else{const item=items.find(entry=>entry.id===id);if(item){if(action.dataset.cartAction==='increase')item.qty+=1;if(action.dataset.cartAction==='decrease')item.qty=Math.max(1,item.qty-1);}}saveCart(items);return;}
+ if(event.target.closest('#checkoutDemo'))alert('Thank you! Checkout is a demo and payment processing has not been connected yet.');
+});
+window.addEventListener('hashchange',renderCart);
+updateCartBadge();renderCart();
+
+</script>
+<div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="detailProductName">
+ <div class="product-dialog">
+  <button class="product-close" type="button" id="closeProductModal" aria-label="Close product details">×</button>
+  <div id="productDetailContent"></div>
+ </div>
+</div>
+<script>
+/* GreenCart product details: delegated, robust click handling for every product card. */
+(function () {
+  'use strict';
+
+  const productDetails = {
+    'Samsung Galaxy A55': {
+      category: 'Mobile phone',
+      description: 'A mid-range Samsung smartphone for everyday communication, photography, streaming and multitasking.',
+      features: ['Large Super AMOLED display for videos and browsing', 'Multi-camera setup for everyday photography', '5G-capable model family', 'Water- and dust-resistance rating is model-specific; check the box'],
+      specs: {'Product type':'Android smartphone','Brand':'Samsung','Model':'Galaxy A55','Display':'6.6-inch class; confirm exact variant','Camera':'Multi-camera rear system','Connectivity':'Check 4G/5G variant','Storage':'Variant dependent','Battery':'Rechargeable; capacity varies by model'},
+      note: 'Storage, RAM, network bands, included accessories and warranty must be confirmed for the exact seller variant.'
+    },
+    'Redmi Note 13': {
+      category: 'Mobile phone',
+      description: 'A value-focused Redmi smartphone designed for daily apps, communication, media and photography.',
+      features: ['AMOLED display on many Note 13 variants', 'High-resolution main camera on selected variants', 'Large battery for everyday use', 'Several 4G and 5G versions exist'],
+      specs: {'Product type':'Android smartphone','Brand':'Xiaomi / Redmi','Model':'Note 13','Display':'AMOLED on many variants','Camera':'Variant dependent','Connectivity':'4G or 5G; confirm exact model','Storage':'Variant dependent','Charging':'Variant dependent'},
+      note: 'Redmi Note 13 specifications differ between 4G and 5G versions and regional variants. Confirm the exact model before purchase.'
+    },
+    'HP Pavilion 15': {
+      category: 'Laptop',
+      description: 'A general-purpose laptop family suitable for study, office documents, browsing, online classes and everyday productivity.',
+      features: ['15-inch-class screen for work and study', 'Keyboard and touchpad for everyday productivity', 'Configuration options for different performance needs', 'Suitable for documents, presentations and web-based work'],
+      specs: {'Product type':'Notebook computer','Brand':'HP','Model family':'Pavilion 15','Screen':'15-inch class; exact size varies','Processor':'Configuration dependent','RAM':'Configuration dependent','Storage':'SSD/HDD configuration dependent','Graphics':'Integrated or dedicated, model dependent'},
+      note: 'The listing does not specify the exact Pavilion 15 model number, processor, RAM, storage or graphics. Ask the seller for the full configuration.'
+    },
+    'Lenovo IdeaPad 3': {
+      category: 'Laptop',
+      description: 'An everyday laptop family often used for university tasks, office work, online learning and general computing.',
+      features: ['Designed for everyday productivity', 'Multiple screen and processor configurations', 'Suitable for browsing, documents and presentations', 'Check memory and storage before choosing'],
+      specs: {'Product type':'Notebook computer','Brand':'Lenovo','Model family':'IdeaPad 3','Screen':'Model dependent','Processor':'Intel or AMD; configuration dependent','RAM':'Configuration dependent','Storage':'Configuration dependent','Graphics':'Configuration dependent'},
+      note: 'IdeaPad 3 includes many different configurations. The exact model number and processor generation are not provided in this demo listing.'
+    },
+    '43-inch Smart TV': {
+      category: 'Television',
+      description: 'A 43-inch-class smart television listing for home entertainment, streaming and connected media.',
+      features: ['Large screen for films and television', 'Smart features depend on the installed operating system', 'Check available streaming applications', 'Confirm ports, resolution and included remote'],
+      specs: {'Product type':'Smart television','Screen size':'43 inches (listing)','Resolution':'Not specified','Smart platform':'Not specified','Wi-Fi':'Confirm with seller','HDMI / USB ports':'Confirm exact count','Audio':'Built-in speakers; details not supplied'},
+      note: 'The listing does not identify a TV brand or model. Resolution, operating system, ports and warranty need seller confirmation.'
+    },
+    'Bluetooth Speaker': {
+      category: 'Audio accessory',
+      description: 'A portable Bluetooth speaker listing for wireless music, podcasts and other everyday audio. This item is marked out of stock.',
+      features: ['Wireless audio connection', 'Portable speaker format', 'Battery life and charging type are not specified', 'Currently unavailable in this demo store'],
+      specs: {'Product type':'Bluetooth speaker','Brand':'Not specified','Connectivity':'Bluetooth (listing)','Battery life':'Not specified','Charging port':'Not specified','Output power':'Not specified','Availability':'Out of stock'},
+      note: 'The listing does not provide a brand, model, battery capacity, output power or water-resistance rating.'
+    },
+    "Men's Kurta": {
+      category: 'Men’s fashion',
+      description: 'A traditional kurta listing for casual wear, family gatherings and festive occasions.',
+      features: ['Traditional kurta style', 'Can be paired with shalwar or trousers', 'Choose a size using the seller’s size chart', 'Check fabric, colour and stitching details'],
+      specs: {'Product type':'Men’s kurta','Fabric':'Not specified','Fit':'Not specified','Available sizes':'Not specified','Colour':'See product image / confirm seller','Care instructions':'Follow garment label','Pieces included':'Not specified'},
+      note: 'Fabric composition, size availability, measurements and whether the item is stitched are not stated in this demo listing.'
+    },
+    "Women's Lawn Suit": {
+      category: 'Women’s fashion',
+      description: 'A lawn suit listing intended for warm-weather outfits and everyday or semi-formal wear.',
+      features: ['Lawn-style clothing listing', 'Suitable for warm-weather styling', 'Check whether the suit is stitched or unstitched', 'Review the size chart and included pieces'],
+      specs: {'Product type':'Women’s lawn suit','Fabric composition':'Not specified','Pieces':'Not specified','Stitched status':'Not specified','Available sizes':'Not specified','Colour / print':'See product image; confirm seller','Care instructions':'Follow garment label'},
+      note: 'The listing does not state fabric composition, number of pieces, stitching status or sizes. Confirm these details before ordering.'
+    },
+    'Vitamin C Serum': {
+      category: 'Skincare',
+      description: 'A Vitamin C skincare serum listing. Check the packaging and ingredient list to understand its formulation and intended use.',
+      features: ['Serum-format skincare product', 'Review the ingredient list and concentration', 'Patch-test according to product guidance before regular use', 'Check seal, batch number and expiry date'],
+      specs: {'Product type':'Face serum','Highlighted ingredient':'Vitamin C','Concentration':'Not provided','Volume':'Not provided','Full ingredients':'Check packaging','Skin guidance':'Check manufacturer label','Expiry / batch':'Check packaging'},
+      note: 'No concentration, volume, full ingredient list, brand or expiry information is supplied in this demo listing. Do not rely on the product name alone.'
+    },
+    'Matte Lipstick Set': {
+      category: 'Beauty',
+      description: 'A multi-shade matte lipstick set listing for different makeup looks.',
+      features: ['Matte-finish lipstick set', 'Check shade names and swatches', 'Review ingredients and product seal', 'Check quantity and expiry before purchase'],
+      specs: {'Product type':'Lipstick set','Finish':'Matte','Brand':'Not specified','Number of shades':'Not specified','Net quantity':'Not specified','Ingredients':'Check packaging','Expiry':'Check packaging'},
+      note: 'The exact brand, shade count, ingredients and net quantity are not provided in this demo listing.'
+    },
+    'Smart Watch': {
+      category: 'Wearable accessory',
+      description: 'A smartwatch-style wearable listing. Features such as calls, notifications, health sensors and app support vary by model.',
+      features: ['Wrist-worn digital display', 'Phone pairing may be available; check compatibility', 'Activity tracking depends on included sensors', 'Do not assume water resistance without a stated rating'],
+      specs: {'Product type':'Smartwatch / wearable','Brand':'Not specified','Display':'Not specified','Phone compatibility':'Not specified','Sensors':'Not specified','Battery life':'Not specified','Water resistance':'Not specified'},
+      note: 'The listing does not identify a model or confirm calling, GPS, health sensors, battery life, app support or water-resistance rating.'
+    },
+    'Leather Backpack': {
+      category: 'Bag / accessory',
+      description: 'A backpack listing for carrying daily essentials, books and work accessories. This item is currently marked out of stock.',
+      features: ['Backpack format for hands-free carrying', 'Check the internal compartments and dimensions', 'Confirm whether the material is genuine leather or synthetic', 'Currently unavailable in this demo store'],
+      specs: {'Product type':'Backpack','Material':'Not verified','Dimensions':'Not provided','Laptop compartment':'Not specified','Compartments':'Not specified','Colour':'See product image / confirm seller','Availability':'Out of stock'},
+      note: 'The material, dimensions, laptop capacity and number of compartments are not specified. The word “Leather” in the listing is not independent material verification.'
+    }
+  };
+
+  function textOf(el, selector) {
+    const found = el.querySelector(selector);
+    return found ? found.textContent.trim() : '';
+  }
+
+  function safe(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  function closeDetails() {
+    const modal = document.getElementById('productModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function openDetails(card) {
+    const modal = document.getElementById('productModal');
+    const content = document.getElementById('productDetailContent');
+    if (!modal || !content || !card) {
+      console.error('GreenCart: product details modal or product card is missing.');
+      return;
+    }
+
+    const name = textOf(card, 'h3') || 'Product details';
+    const price = textOf(card, 'strong') || 'Price not listed';
+    const oldPrice = textOf(card, 's');
+    const imageEl = card.querySelector('img');
+    const image = imageEl ? imageEl.getAttribute('src') : '';
+    const rating = textOf(card, '.star') || 'Not rated';
+    const stock = textOf(card, '.tag') || 'Availability not specified';
+    const categoryClass = ['m','l','e','f','b','a'].find(c => card.classList.contains(c));
+    const categoryNames = {m:'Mobiles',l:'Laptops',e:'Electronics',f:'Fashion',b:'Beauty',a:'Accessories'};
+    const data = productDetails[name] || {
+      category: categoryNames[categoryClass] || 'Product',
+      description: 'Product details for this item.',
+      features: ['Review the product information and confirm details with the seller.'],
+      specs: {'Product name':name,'Category':categoryNames[categoryClass] || 'Not specified'},
+      note: 'Additional verified specifications were not provided in this listing.'
+    };
+
+    const features = data.features.map(item => `<li>${safe(item)}</li>`).join('');
+    const specs = Object.entries(data.specs).map(([key,value]) => `<div class="spec-item"><small>${safe(key)}</small><strong>${safe(value)}</strong></div>`).join('');
+    const unavailable = /out of stock|sold out/i.test(stock);
+
+    content.innerHTML = `
+      <div class="product-detail-grid">
+        <div>
+          ${image ? `<img class="product-detail-image" src="${safe(image)}" alt="${safe(name)}">` : '<div class="product-detail-image" aria-label="No product image available"></div>'}
+          <div class="detail-pills">
+            <span class="detail-pill">${safe(data.category)}</span>
+            <span class="detail-pill">${safe(stock)}</span>
+            <span class="detail-pill">★ ${safe(rating)}</span>
+          </div>
+        </div>
+        <div class="product-detail-info">
+          <span class="dsa-kicker">GREENCART · PRODUCT INFORMATION</span>
+          <h2 id="detailProductName">${safe(name)}</h2>
+          <div class="product-detail-price">${safe(price)} ${oldPrice ? `<span class="product-detail-old">${safe(oldPrice)}</span>` : ''}</div>
+          <p class="product-detail-description">${safe(data.description)}</p>
+          <div class="detail-section"><h3>Key features</h3><ul class="detail-features">${features}</ul></div>
+          <div class="detail-section"><h3>Product specifications</h3><div class="spec-grid">${specs}</div></div>
+          <div class="detail-section"><h3>Availability & ordering</h3>
+            <p><strong>Stock status:</strong> ${safe(stock)}</p>
+            <p><strong>Rating shown:</strong> ${safe(rating)}</p>
+            <p><strong>Price:</strong> ${safe(price)}</p>
+          </div>
+          <div class="detail-section"><h3>Important product information</h3><p>${safe(data.note)}</p></div>
+          <div class="detail-actions">
+            <button type="button" id="detailAddToCart" ${unavailable ? 'disabled' : ''}>${unavailable ? 'Currently unavailable' : 'Add to Cart'}</button>
+            <button type="button" class="alt" id="detailContinue">Continue shopping</button>
+          </div>
+          <p class="cart-note">GreenCart demo listing. Specifications not supplied by the source listing are marked as “not specified” or “variant dependent”. Please confirm exact details with the seller before purchase.</p>
+        </div>
+      </div>`;
+
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const addButton = document.getElementById('detailAddToCart');
+    if (addButton && !unavailable) {
+      addButton.addEventListener('click', function () {
+        if (typeof window.addProductFromCard === 'function') {
+          window.addProductFromCard(card);
+        } else {
+          // Fallback for a standalone copy where the cart helper was renamed.
+          alert('Cart action is not available on this page.');
+        }
+        closeDetails();
+      });
+    }
+    document.getElementById('detailContinue')?.addEventListener('click', closeDetails);
+    document.getElementById('closeProductModal')?.focus();
+  }
+
+  // Capture phase ensures the hash link never navigates away before the modal opens.
+  document.addEventListener('click', function (event) {
+    const trigger = event.target.closest('a, button');
+    if (!trigger || !/view\s+details/i.test(trigger.textContent.trim())) return;
+    const card = trigger.closest('article.card, .card');
+    if (!card) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+    openDetails(card);
+  }, true);
+
+  document.addEventListener('click', function (event) {
+    if (event.target && (event.target.id === 'closeProductModal' || event.target.id === 'productModal')) closeDetails();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeDetails();
+  });
+})();
+
+</script>
+</body></html>
